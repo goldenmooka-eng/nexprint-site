@@ -1,0 +1,79 @@
+{
+  "_readme": "Nex Print online shop prices. All amounts are CAD before tax. null = price not set yet (checkout stays off for that combination). 'add' values are added to the base price for the chosen quantity.",
+  "currency": "cad",
+  "tax": { "label": "HST (13%)", "rate": 0.13 },
+  "delivery": [
+    { "id": "pickup", "label": "Pickup in Richmond Hill", "note": "Unit PH5C, 330 Hwy 7 E", "price": 0 },
+    { "id": "ship", "label": "Shipping in Ontario", "note": "We email you when it ships", "price": null }
+  ],
+  "artwork": [
+    { "id": "upload", "label": "I have my design ready", "note": "Upload a PDF, PNG or JPG", "price": 0 },
+    { "id": "design", "label": "Design it for me", "note": "Our designer sends you a proof first", "price": null }
+  ],
+  "products": {
+    "standard-cards": {
+      "pid": 41, "name": "Standard Business Cards", "size": "3.5 × 2 in",
+      "quantities": [250, 500, 1000, 2500],
+      "base": { "250": null, "500": null, "1000": null, "2500": null },
+      "options": [
+        { "id": "sides", "label": "Printed sides", "choices": [
+          { "id": "1", "label": "Front only", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "2", "label": "Front and back", "add": { "250": null, "500": null, "1000": null, "2500": null } } ] },
+        { "id": "finish", "label": "Finish", "choices": [
+          { "id": "matte", "label": "Matte", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "gloss", "label": "Gloss", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } } ] }
+      ]
+    },
+    "premium-cards": {
+      "pid": 215, "name": "Premium Business Cards", "size": "3.5 × 2 in",
+      "quantities": [250, 500, 1000, 2500],
+      "base": { "250": null, "500": null, "1000": null, "2500": null },
+      "options": [
+        { "id": "sides", "label": "Printed sides", "choices": [
+          { "id": "1", "label": "Front only", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "2", "label": "Front and back", "add": { "250": null, "500": null, "1000": null, "2500": null } } ] },
+        { "id": "finish", "label": "Finish", "choices": [
+          { "id": "soft-touch", "label": "Soft touch", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "spot-uv", "label": "Spot UV", "add": { "250": null, "500": null, "1000": null, "2500": null } },
+          { "id": "linen", "label": "Linen texture", "add": { "250": null, "500": null, "1000": null, "2500": null } } ] },
+        { "id": "corners", "label": "Corners", "choices": [
+          { "id": "square", "label": "Square", "add": { "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "rounded", "label": "Rounded", "add": { "250": null, "500": null, "1000": null, "2500": null } } ] }
+      ]
+    },
+    "deluxe-cards": {
+      "pid": 221, "name": "Deluxe Business Cards", "size": "3.5 × 2 in",
+      "quantities": [250, 500, 1000],
+      "base": { "250": null, "500": null, "1000": null },
+      "options": [
+        { "id": "sides", "label": "Printed sides", "choices": [
+          { "id": "1", "label": "Front only", "add": { "250": 0, "500": 0, "1000": 0 } },
+          { "id": "2", "label": "Front and back", "add": { "250": null, "500": null, "1000": null } } ] },
+        { "id": "foil", "label": "Foil", "choices": [
+          { "id": "none", "label": "No foil", "add": { "250": 0, "500": 0, "1000": 0 } },
+          { "id": "gold", "label": "Gold foil", "add": { "250": null, "500": null, "1000": null } },
+          { "id": "silver", "label": "Silver foil", "add": { "250": null, "500": null, "1000": null } } ] },
+        { "id": "stock", "label": "Card thickness", "choices": [
+          { "id": "thick", "label": "Thick (32 pt)", "add": { "250": 0, "500": 0, "1000": 0 } },
+          { "id": "extra", "label": "Extra thick (48 pt)", "add": { "250": null, "500": null, "1000": null } } ] }
+      ]
+    },
+    "flyers": {
+      "pid": 246, "name": "Flyers", "size": null,
+      "quantities": [100, 250, 500, 1000, 2500],
+      "base": { "100": null, "250": null, "500": null, "1000": null, "2500": null },
+      "options": [
+        { "id": "size", "label": "Size", "choices": [
+          { "id": "4x6", "label": "4 × 6 in", "add": { "100": 0, "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "5.5x8.5", "label": "5.5 × 8.5 in", "add": { "100": null, "250": null, "500": null, "1000": null, "2500": null } },
+          { "id": "8.5x11", "label": "8.5 × 11 in", "add": { "100": null, "250": null, "500": null, "1000": null, "2500": null } } ] },
+        { "id": "sides", "label": "Printed sides", "choices": [
+          { "id": "1", "label": "Front only", "add": { "100": 0, "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "2", "label": "Front and back", "add": { "100": null, "250": null, "500": null, "1000": null, "2500": null } } ] },
+        { "id": "paper", "label": "Paper", "choices": [
+          { "id": "gloss", "label": "Gloss", "add": { "100": 0, "250": 0, "500": 0, "1000": 0, "2500": 0 } },
+          { "id": "matte", "label": "Matte", "add": { "100": 0, "250": 0, "500": 0, "1000": 0, "2500": 0 } } ] }
+      ]
+    }
+  }
+}

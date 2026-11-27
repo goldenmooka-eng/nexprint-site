@@ -1,0 +1,7 @@
+name = "nexprint"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+[[r2_buckets]]
+binding = "ARTWORK"
+bucket_name = "nexprint-artwork"

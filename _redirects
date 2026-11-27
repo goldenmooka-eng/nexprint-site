@@ -1,0 +1,8 @@
+# Old nexprint.ca addresses -> new pages
+/product/:id/*   /#product-:id   301
+/product/:id     /#product-:id   301
+/services        /#services      301
+/contact         /#contact       301
+/about           /#about         301
+/blog            /               301
+/blog/*          /               301

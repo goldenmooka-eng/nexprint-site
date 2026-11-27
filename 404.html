@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Nex Print</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var p = location.pathname, q = new URLSearchParams(location.search), to = '/';
+  var m = p.match(/^\/product\/(\d+)/);
+  if (m) to = '/#product-' + m[1];
+  else if (/^\/category/.test(p) && q.get('mainCat')) to = '/#cat-' + q.get('mainCat');
+  else if (/^\/(services|contact|about)\/?$/.test(p)) to = '/#' + p.replace(/\//g, '');
+  location.replace(to);
+})();
+</script></head><body><p><a href="/">Go to Nex Print</a></p></body></html>
