@@ -967,3 +967,87 @@ h3{color:#fff}
 .sh-safe{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:6px 0 0}
 @media (max-width:560px){.sh-form{padding:22px}.sh-cards{grid-template-columns:1fr}}
 .h3-float-fg{z-index:90}
+
+/* ===== v7: performance ===== */
+body::after{display:none}
+body::before{background:radial-gradient(1200px 800px at 0% 100%,rgba(19,35,95,.55),transparent 60%),radial-gradient(900px 600px at 80% 10%,rgba(37,70,168,.22),transparent 60%),var(--bg)}
+.bg-glow{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(37,70,168,.22),transparent 60%);will-change:transform;transform:translate3d(70vw,20vh,0)}
+.cat-card,.sub-card,.sub,.pack,.quote,.form,.st,.value,.why-item,.sales-card,.tile,.pr-img,.quote-list span,.order-form,.c-item,.faq details,
+.cat-tabs a,.chip,.share a,.share button,.sh-form,.so,.bento-count,.h3-card,.q-nav button,.f-prev,.f-next{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cat-card,.sub-card,.quote,.form,.st,.why-item,.sales-card,.sh-form,.order-form{background:rgba(16,26,70,.55)!important}
+.reveal,.reveal.in{filter:none!important}
+.cat-card,.sub-card,.feat,.bento,.why-item,.st{will-change:auto}
+
+.view:not(.active){content-visibility:hidden}
+@media (hover:none),(max-width:900px){.bg-glow{display:none}.fx .flt{animation:none}}
+
+/* ===== v7: phone layout ===== */
+@media (max-width:760px){
+  .section{padding:64px 0}
+  .why,.ready{padding:72px 0!important}
+  .sales{padding:64px 0!important}
+  .cta2{padding:90px 0!important}
+  .section-head{margin-bottom:28px;gap:16px}
+  .section-head h2{margin-top:12px}
+  /* hero fits one screen: object, title, text, button, carousel */
+  .h3{padding-top:4.6rem!important;min-height:0!important}
+  .h3-center{height:36vh!important}
+  .h3-left{padding:.25rem 0 .75rem!important;gap:1rem!important}
+  .h3-title{font-size:3.3rem!important}
+  .h3-desc{font-size:.97rem;max-width:34ch}
+  .h3-badge,.h3-side{display:none!important}
+  .h3-right{padding:.25rem 0 1.75rem!important;gap:.75rem!important}
+  .page-hero{padding:118px 0 48px!important;min-height:0!important}
+  .page-hero .lead{font-size:1rem;margin-top:16px}
+  /* decorations stay out of the content on phones */
+  .section>.fx,.why>.fx,.ready>.fx,.sales>.fx,.cta2>.fx,.product-top>.fx{display:none}
+  .page-hero .fx .flt{opacity:.45}
+  /* two columns for cards */
+  .cat-grid,.sub-cards{grid-template-columns:1fr 1fr!important;gap:12px}
+  .cat-body,.sub-body{padding:12px 12px 14px;gap:6px}
+  .cat-body h3,.sub-body h3{font-size:15.5px;line-height:1.25}
+  .sub-body p,.cat-body p{display:none}
+  .sub-img,.cat-img{margin:6px 6px 0;border-radius:12px}
+  .cat-card,.sub-card{border-radius:18px}
+  .go{font-size:10.5px;letter-spacing:.06em;margin-top:2px}
+  .bento-grid{grid-template-columns:1fr 1fr!important;grid-auto-rows:168px!important;gap:10px}
+  .bento.b-xl,.bento.b-wide{grid-column:span 2!important;grid-row:span 1!important}
+  .bento-body{padding:14px}
+  .bento h3{font-size:1.45rem!important;margin-top:6px}
+  .bento.b-xl h3{font-size:2rem!important}
+  .bento-count{font-size:10px;padding:4px 8px}
+  .bento-go{display:none}
+  .why-grid{gap:10px}
+  .why-item{padding:20px}
+  .why-item h3{margin-top:14px;font-size:19px}
+  .steps2{gap:10px}
+  .st{padding:16px 18px}
+  .collage{height:340px!important}
+  .about2{gap:36px}
+  .quote{padding:24px!important;flex-basis:88%!important}
+  .feat{flex-basis:62%}
+  .feat-body h3{font-size:22px}
+  .product-top{padding-top:104px!important;padding-bottom:40px!important}
+  .p-info h1{font-size:3rem!important}
+  .sales-card{padding:24px}
+  .sales-card>a:not(.btn){font-size:28px}
+  .order-form{padding:22px!important}
+  .sh-form{padding:18px}
+  .sh-head h3{font-size:1.8rem}
+  .share{gap:6px}
+  .foot-grid{grid-template-columns:1fr 1fr!important;gap:30px 20px}
+  .foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:span 2}
+  .site-footer{padding:64px 0 28px!important}
+  .nx-chat-btn{width:52px;height:52px;right:14px;bottom:14px}
+  .nx-chat-btn svg{width:24px;height:24px}
+  .sx-strip{padding:14px 0}
+}
+@media (max-width:1200px){
+  .h3-right{min-width:0;max-width:100%}
+  .h3-carousel{width:100%;min-width:0;max-width:100%}
+  .h3-cards{width:100%;max-width:100%!important;justify-content:flex-start;padding-left:2px}
+  .h3-nav{justify-content:center}
+}
+@media (max-width:760px){.h3-card{flex-basis:128px;width:128px;padding-top:4.6rem}}
+@media (max-width:760px){.h3-cards{margin-top:0!important;padding-top:2.6rem}.h3-right{padding-top:0!important}}

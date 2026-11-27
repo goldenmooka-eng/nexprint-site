@@ -42,6 +42,13 @@
 
   function mount(el) {
     var key = el.dataset.shop, p = SHOP.products[key]; if (!p) return;
+    // no online prices yet: keep only the quote form so the page has one clear form
+    if (p.quantities.every(function (q) { return p.base[String(q)] == null; })) {
+      var qf = el.parentNode.querySelector('.order-form h3');
+      if (qf) qf.textContent = 'Place your order for ' + p.name;
+      el.remove();
+      return;
+    }
     var uid = 'sh-' + key;
     var st = { qty: p.quantities[0], sel: {}, delivery: SHOP.delivery[0].id, artwork: SHOP.artwork[0].id };
     p.options.forEach(function (o) { st.sel[o.id] = o.choices[0].id; });
