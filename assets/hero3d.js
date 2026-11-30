@@ -5,7 +5,7 @@
   'use strict';
   var hero = document.getElementById('h3');
   var canvas = document.getElementById('h3-canvas');
-  if (!hero || !canvas) return;
+  if (!hero || !canvas || window.matchMedia('(max-width: 760px)').matches) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasGsap = !!window.gsap;
 
