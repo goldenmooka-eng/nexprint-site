@@ -56,7 +56,7 @@
   order.addEventListener('click', function (e) {
     e.preventDefault();
     var v = document.querySelector('.view.active');
-    var t = v && (v.querySelector('.shop') || v.querySelector('.order-form'));
+    var t = v && (v.querySelector('.shop') || (v.querySelector('.order-form') || v.querySelector('form.rq')));
     if (t) {
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       var f = t.querySelector('input:not([type=radio]):not([type=file]), textarea');
@@ -68,7 +68,7 @@
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.target.closest('.view.active')) order.classList.toggle('m-away', x.isIntersecting); });
     }, { rootMargin: '0px 0px -30% 0px' });
-    document.querySelectorAll('.order-form, .shop').forEach(function (f) { io.observe(f); });
+    document.querySelectorAll('.order-form, .shop, form.rq').forEach(function (f) { io.observe(f); });
   }
   window.addEventListener('hashchange', route);
   route();

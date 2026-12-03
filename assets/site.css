@@ -1185,3 +1185,17 @@ body::before{background:radial-gradient(1200px 800px at 0% 100%,rgba(19,35,95,.5
 .legal-body h2{font-family:var(--serif);font-size:1.45rem;color:#fff;margin:38px 0 10px;letter-spacing:-.01em}
 .legal-body ul{padding-left:1.2em;margin:10px 0}.legal-body li{margin:6px 0}
 .legal-body a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:2px}
+/* ---------- v9 project request form ---------- */
+.rq .rq-lead{color:var(--muted);font-size:15px;line-height:1.55;margin:8px 0 4px}
+.rq h3{margin-top:12px}
+.rq fieldset{border:0;padding:0;margin:22px 0 0}
+.rq legend{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#DCE2F4;margin-bottom:10px}
+.rq [hidden]{display:none!important}
+.rq .rq-have,.rq .rq-need{margin-top:6px}
+.rq .sh-drop{margin-top:12px}
+.rq select{appearance:auto}
+.rq-done{margin-top:22px;padding:20px;border-radius:16px;border:1px solid var(--orange);background:rgba(238,147,36,.1)}
+.rq-done p{margin:0;font-size:15px;line-height:1.55;color:#fff}
+.rq-send{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rq .rq-send .btn{width:auto;margin:0;flex:1 1 180px;justify-content:center}
+.rq-files{font-size:13px!important;color:var(--muted)!important;margin-top:12px!important}

@@ -191,7 +191,7 @@
   });
 
   /* ---------- forms (no server yet: prepare the message) ---------- */
-  document.querySelectorAll('form.form').forEach(function (form) {
+  document.querySelectorAll('form.form:not(.rq)').forEach(function (form) {
     var err = form.querySelector('.form-note'), done = form.querySelector('.form-done');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -327,4 +327,62 @@
 
   initDecor();
   if (fine) { window.addEventListener('hashchange', function () { setTimeout(function () { tickDecor(null); }, 60); }); tickDecor(null); }
+})();
+
+/* ===== v9: project request forms (a specialist calls back) ===== */
+(function () {
+  var LABELS = { qty: 'Quantity', size: 'Size', size_other: 'Size', width: 'Width', height: 'Height', placement: 'Where it goes', material: 'Material',
+    lighting: 'Lighting', install: 'Installation', pages: 'Pages', binding: 'Binding', sides: 'Printed sides', paper: 'Paper', details: 'Details', deadline: 'Needed by' };
+  document.querySelectorAll('form.rq').forEach(function (form) {
+    var note = form.querySelector('.form-note'), done = form.querySelector('.rq-done');
+    var have = form.querySelector('.rq-have'), need = form.querySelector('.rq-need'), other = form.querySelector('.rq-other');
+    function sync() {
+      var d = (form.querySelector('[name="design"]:checked') || {}).value;
+      have.hidden = d !== 'have'; need.hidden = d !== 'need';
+      var sz = form.querySelector('[name="size"]:checked');
+      if (other) other.hidden = !(sz && sz.value === 'Other size');
+    }
+    form.addEventListener('change', function (e) {
+      if (e.target.type === 'file') {
+        var t = e.target.parentNode.querySelector('.sh-drop-t'), fs = [].map.call(e.target.files, function (f) { return f.name; });
+        e.target.parentNode.classList.toggle('has', fs.length > 0);
+        if (!t.dataset.def) t.dataset.def = t.textContent;
+        t.textContent = fs.length ? fs.join(', ') : t.dataset.def;
+      }
+      sync(); done.hidden = true;
+    });
+    sync();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements, name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (!name) { note.textContent = 'Please add your name.'; f.name.focus(); return; }
+      if ((phone.match(/\d/g) || []).length < 7) { note.textContent = 'Please add a phone number so our specialist can call you.'; f.phone.focus(); return; }
+      note.textContent = '';
+      var val = function (n) { var el = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('[name="' + n + '"]:not([type=radio])'); return el && !el.closest('[hidden]') ? el.value.trim() : ''; };
+      var lines = ['New request: ' + form.dataset.product, ''];
+      ['qty', 'size', 'size_other', 'width', 'height', 'placement', 'material', 'lighting', 'install', 'pages', 'binding', 'sides', 'paper', 'details', 'deadline'].forEach(function (k) {
+        var v = val(k); if (k === 'size' && v === 'Other size') return; if (v) lines.push(LABELS[k] + ': ' + v);
+      });
+      var design = val('design'), files = [];
+      [].forEach.call(form.querySelectorAll('input[type=file]'), function (i) { if (!i.closest('[hidden]')) [].forEach.call(i.files, function (x) { files.push(x.name); }); });
+      lines.push('');
+      if (design === 'need') {
+        lines.push('Design: I don\'t have a design, please design it for me');
+        if (val('brief_for')) lines.push('What it is for: ' + val('brief_for'));
+        if (val('brief_text')) lines.push('Text to include: ' + val('brief_text'));
+        if (val('brief_style')) lines.push('Style: ' + val('brief_style'));
+      } else lines.push('Design: I have my design');
+      if (files.length) lines.push('Files I will attach: ' + files.join(', '));
+      lines.push('', 'Name: ' + name, 'Phone: ' + phone);
+      if (val('email')) lines.push('Email: ' + val('email'));
+      lines.push('Best time to call: ' + val('call_time'));
+      if (val('notes')) lines.push('Notes: ' + val('notes'));
+      var text = lines.join('\n');
+      done.querySelector('.wa').href = 'https://wa.me/14378608758?text=' + encodeURIComponent(text);
+      done.querySelector('.mail').href = 'mailto:info@nexprint.ca?subject=' + encodeURIComponent('Quote request: ' + form.dataset.product) + '&body=' + encodeURIComponent(text);
+      done.querySelector('.rq-files').hidden = !files.length;
+      done.hidden = false;
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 })();
