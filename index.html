@@ -1128,51 +1128,20 @@
         <span class="eyebrow">Print Products</span>
         <h1>Flyers</h1>
         <p class="p-desc">Flyers are a cost-effective way to promote your business, events, offers, and services. Nex Print creates high-quality custom flyers designed to deliver your message clearly and professionally.</p>
+        <div class="shop" data-shop="flyers"></div>
         
-        
-        <form class="form rq" data-product="Flyers" novalidate>
-          <span class="sh-badge">Free quote</span>
-          <h3>Tell us what you need</h3>
-          <p class="rq-lead">Fill in what you know. A print specialist calls you to confirm the details and price before anything is made.</p>
-          
-      <div class="field"><label for="rq246-q">Quantity</label><input id="rq246-q" name="qty" inputmode="numeric" placeholder="e.g. 500"></div>
-      <fieldset><legend>Size</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="size" value="4 × 6 in" checked><span>4 × 6 in</span></label><label class="sh-chip"><input type="radio" name="size" value="5.5 × 8.5 in"><span>5.5 × 8.5 in</span></label><label class="sh-chip"><input type="radio" name="size" value="8.5 × 11 in"><span>8.5 × 11 in</span></label><label class="sh-chip"><input type="radio" name="size" value="Other size"><span>Other size</span></label></div></fieldset><div class="field rq-other" hidden><label for="rq246-os">Your size</label><input id="rq246-os" name="size_other" placeholder="Width × height"></div><fieldset><legend>Printed sides</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="sides" value="Front only" checked><span>Front only</span></label><label class="sh-chip"><input type="radio" name="sides" value="Front and back"><span>Front and back</span></label></div></fieldset>
-      <fieldset><legend>Paper</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="paper" value="Gloss" checked><span>Gloss</span></label><label class="sh-chip"><input type="radio" name="paper" value="Matte"><span>Matte</span></label><label class="sh-chip"><input type="radio" name="paper" value="Uncoated"><span>Uncoated</span></label><label class="sh-chip"><input type="radio" name="paper" value="Not sure, advise me"><span>Not sure, advise me</span></label></div></fieldset>
-          <div class="field"><label for="rq246-dl">When do you need it? (optional)</label><input id="rq246-dl" name="deadline" type="date"></div>
-          <fieldset><legend>Your design</legend>
-            <div class="sh-cards">
-              <label class="sh-card"><input type="radio" name="design" value="have" checked><span><b>I have a design</b><small>PDF, AI, PNG or JPG</small></span></label>
-              <label class="sh-card"><input type="radio" name="design" value="need"><span><b>I don't have a design</b><small>Design it for me</small></span></label>
-            </div>
-            <div class="rq-have">
-              <label class="sh-drop"><input type="file" name="files" multiple accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg"><span class="sh-drop-t">Add your design files (optional)</span><small>You can also send them later</small></label>
-            </div>
-            <div class="rq-need" hidden>
-              <div class="field"><label for="rq246-for">What is it for?</label><textarea id="rq246-for" name="brief_for" placeholder="e.g. grand opening of our restaurant on Yonge St, we want people to come in for 20% off"></textarea></div>
-              <div class="field"><label for="rq246-tx">Text to include</label><textarea id="rq246-tx" name="brief_text" placeholder="Business name, phone, address, website, offer, anything that must be on it"></textarea></div>
-              <div class="field"><label for="rq246-st">Colours or style you like (optional)</label><input id="rq246-st" name="brief_style" placeholder="e.g. black and gold, clean and modern"></div>
-              <label class="sh-drop"><input type="file" name="files" multiple accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg"><span class="sh-drop-t">Add your logo, photos or examples you like (optional)</span><small>PNG, JPG, PDF or AI</small></label>
-            </div>
-          </fieldset>
-          <fieldset><legend>How do we reach you?</legend>
+        <form class="form order-form" data-product="Flyers" novalidate>
+          <h3>Need something custom? Request a quote</h3>
           <div class="row">
-            <div class="field"><label for="rq246-n">Full name</label><input id="rq246-n" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="rq246-p">Phone</label><input id="rq246-p" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="o-name-246">Full name</label><input id="o-name-246" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="o-email-246">Email address</label><input id="o-email-246" name="email" type="email" autocomplete="email" required></div>
           </div>
-          <div class="row">
-            <div class="field"><label for="rq246-e">Email (optional)</label><input id="rq246-e" name="email" type="email" autocomplete="email"></div>
-            <div class="field"><label for="rq246-bt">Best time to call</label><select id="rq246-bt" name="call_time"><option>Any time 9 to 5</option><option>Morning</option><option>Afternoon</option></select></div>
-          </div>
-          <div class="field"><label for="rq246-x">Anything else? (optional)</label><textarea id="rq246-x" name="notes" maxlength="800"></textarea></div>
-          </fieldset>
-          <button class="btn btn-orange" type="submit">Send my request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="rq-priv">We use your details only to reply to this request. <a href="#privacy">Privacy Policy</a></p>
+          <div class="field"><label for="o-subj-246">Order subject</label><input id="o-subj-246" name="subject" value="Flyers"></div>
+          <div class="field"><label for="o-msg-246">Order details</label><textarea id="o-msg-246" name="message" placeholder="Quantity, size, paper or material, finish and when you need it"></textarea></div>
+          <button class="btn btn-orange" type="submit">Send order request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-note" role="alert"></p>
-          <div class="rq-done" hidden aria-live="polite">
-            <p class="rq-done-t"><strong>Almost done.</strong> Send your request with one tap. A specialist calls you within one business day, Monday to Friday, 9 to 5.</p>
-            <div class="rq-send"><a class="btn btn-orange wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-line mail">Send by email</a></div>
-            <p class="rq-files" hidden>Your files: attach them in the WhatsApp chat or the email. They can't be sent from this page yet.</p>
-          </div>
+          <div class="form-done" aria-live="polite"><p><strong>Your order request is ready.</strong> Send it to <strong>info@nexprint.ca</strong> or call <strong>(905) 889-9797</strong>.</p><pre></pre>
+            <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-navy mail" href="mailto:info@nexprint.ca">Open in email</a><button class="btn btn-line copy" type="button">Copy text</button></div></div>
         </form>
         <div class="share">
           <span>Share this product</span>
@@ -1460,51 +1429,20 @@
         <span class="eyebrow">Print Products</span>
         <h1>Booklets</h1>
         <p class="p-desc">Booklets are ideal for catalogs, programs, manuals, menus, and detailed business information. Nex Print produces custom booklets with professional printing and finishing options.</p>
+        <div class="shop" data-shop="catalogs"></div>
         
-        
-        <form class="form rq" data-product="Booklets" novalidate>
-          <span class="sh-badge">Free quote</span>
-          <h3>Tell us what you need</h3>
-          <p class="rq-lead">Fill in what you know. A print specialist calls you to confirm the details and price before anything is made.</p>
-          
-      <div class="field"><label for="rq250-q">Quantity</label><input id="rq250-q" name="qty" inputmode="numeric" placeholder="e.g. 500"></div>
-      <fieldset><legend>Size</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="size" value="5.5 × 8.5 in" checked><span>5.5 × 8.5 in</span></label><label class="sh-chip"><input type="radio" name="size" value="8.5 × 11 in"><span>8.5 × 11 in</span></label><label class="sh-chip"><input type="radio" name="size" value="Other size"><span>Other size</span></label></div></fieldset><div class="field rq-other" hidden><label for="rq250-os">Your size</label><input id="rq250-os" name="size_other" placeholder="Width × height"></div><div class="field"><label for="rq250-pg">Number of pages</label><input id="rq250-pg" name="pages" inputmode="numeric" placeholder="e.g. 16, including cover"></div><fieldset><legend>Binding</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="binding" value="Saddle stitch (stapled)" checked><span>Saddle stitch (stapled)</span></label><label class="sh-chip"><input type="radio" name="binding" value="Perfect bound (glued spine)"><span>Perfect bound (glued spine)</span></label><label class="sh-chip"><input type="radio" name="binding" value="Wire-O / spiral"><span>Wire-O / spiral</span></label><label class="sh-chip"><input type="radio" name="binding" value="Not sure"><span>Not sure</span></label></div></fieldset>
-      <fieldset><legend>Paper</legend><div class="sh-chips"><label class="sh-chip"><input type="radio" name="paper" value="Gloss" checked><span>Gloss</span></label><label class="sh-chip"><input type="radio" name="paper" value="Matte"><span>Matte</span></label><label class="sh-chip"><input type="radio" name="paper" value="Uncoated"><span>Uncoated</span></label><label class="sh-chip"><input type="radio" name="paper" value="Not sure, advise me"><span>Not sure, advise me</span></label></div></fieldset>
-          <div class="field"><label for="rq250-dl">When do you need it? (optional)</label><input id="rq250-dl" name="deadline" type="date"></div>
-          <fieldset><legend>Your design</legend>
-            <div class="sh-cards">
-              <label class="sh-card"><input type="radio" name="design" value="have" checked><span><b>I have a design</b><small>PDF, AI, PNG or JPG</small></span></label>
-              <label class="sh-card"><input type="radio" name="design" value="need"><span><b>I don't have a design</b><small>Design it for me</small></span></label>
-            </div>
-            <div class="rq-have">
-              <label class="sh-drop"><input type="file" name="files" multiple accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg"><span class="sh-drop-t">Add your design files (optional)</span><small>You can also send them later</small></label>
-            </div>
-            <div class="rq-need" hidden>
-              <div class="field"><label for="rq250-for">What is it for?</label><textarea id="rq250-for" name="brief_for" placeholder="e.g. grand opening of our restaurant on Yonge St, we want people to come in for 20% off"></textarea></div>
-              <div class="field"><label for="rq250-tx">Text to include</label><textarea id="rq250-tx" name="brief_text" placeholder="Business name, phone, address, website, offer, anything that must be on it"></textarea></div>
-              <div class="field"><label for="rq250-st">Colours or style you like (optional)</label><input id="rq250-st" name="brief_style" placeholder="e.g. black and gold, clean and modern"></div>
-              <label class="sh-drop"><input type="file" name="files" multiple accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg"><span class="sh-drop-t">Add your logo, photos or examples you like (optional)</span><small>PNG, JPG, PDF or AI</small></label>
-            </div>
-          </fieldset>
-          <fieldset><legend>How do we reach you?</legend>
+        <form class="form order-form" data-product="Booklets" novalidate>
+          <h3>Need something custom? Request a quote</h3>
           <div class="row">
-            <div class="field"><label for="rq250-n">Full name</label><input id="rq250-n" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="rq250-p">Phone</label><input id="rq250-p" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="o-name-250">Full name</label><input id="o-name-250" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="o-email-250">Email address</label><input id="o-email-250" name="email" type="email" autocomplete="email" required></div>
           </div>
-          <div class="row">
-            <div class="field"><label for="rq250-e">Email (optional)</label><input id="rq250-e" name="email" type="email" autocomplete="email"></div>
-            <div class="field"><label for="rq250-bt">Best time to call</label><select id="rq250-bt" name="call_time"><option>Any time 9 to 5</option><option>Morning</option><option>Afternoon</option></select></div>
-          </div>
-          <div class="field"><label for="rq250-x">Anything else? (optional)</label><textarea id="rq250-x" name="notes" maxlength="800"></textarea></div>
-          </fieldset>
-          <button class="btn btn-orange" type="submit">Send my request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="rq-priv">We use your details only to reply to this request. <a href="#privacy">Privacy Policy</a></p>
+          <div class="field"><label for="o-subj-250">Order subject</label><input id="o-subj-250" name="subject" value="Booklets"></div>
+          <div class="field"><label for="o-msg-250">Order details</label><textarea id="o-msg-250" name="message" placeholder="Quantity, size, paper or material, finish and when you need it"></textarea></div>
+          <button class="btn btn-orange" type="submit">Send order request <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-note" role="alert"></p>
-          <div class="rq-done" hidden aria-live="polite">
-            <p class="rq-done-t"><strong>Almost done.</strong> Send your request with one tap. A specialist calls you within one business day, Monday to Friday, 9 to 5.</p>
-            <div class="rq-send"><a class="btn btn-orange wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-line mail">Send by email</a></div>
-            <p class="rq-files" hidden>Your files: attach them in the WhatsApp chat or the email. They can't be sent from this page yet.</p>
-          </div>
+          <div class="form-done" aria-live="polite"><p><strong>Your order request is ready.</strong> Send it to <strong>info@nexprint.ca</strong> or call <strong>(905) 889-9797</strong>.</p><pre></pre>
+            <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-navy mail" href="mailto:info@nexprint.ca">Open in email</a><button class="btn btn-line copy" type="button">Copy text</button></div></div>
         </form>
         <div class="share">
           <span>Share this product</span>

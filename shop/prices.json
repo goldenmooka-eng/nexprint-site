@@ -1,5 +1,5 @@
 {
-  "_readme": "Nex Print online shop prices. All amounts are CAD before tax. null = price not set yet (checkout stays off for that combination). 'add' values are added to the base price for the chosen quantity. 'turnaround' = business days from payment and approved proof until the order is ready; online checkout stays off until it is set (Ontario law needs a delivery date).",
+  "_readme": "Nex Print online shop prices. All amounts are CAD before tax. PLACEHOLDER PRICES set Dec 3 2026 from VistaPrint.ca list prices; change them any time. null = price not set (that combination asks for a quote). 'add' values are added to the base price for the chosen quantity. 'turnaround' = business days from payment and approved proof until ready (Ontario law needs a delivery date before payment). 'checkout': false = no payment server yet, so orders are sent by WhatsApp or email instead; set true once Stripe and hosting are live.",
   "currency": "cad",
   "tax": {
     "label": "HST (13%)",
@@ -15,8 +15,8 @@
     {
       "id": "ship",
       "label": "Shipping in Ontario",
-      "note": "We email you when it ships",
-      "price": null
+      "note": "Ontario, 2 to 5 business days after it is ready",
+      "price": 14.99
     }
   ],
   "artwork": [
@@ -30,7 +30,7 @@
       "id": "design",
       "label": "Design it for me",
       "note": "Our designer sends you a proof first",
-      "price": null
+      "price": 39
     }
   ],
   "products": {
@@ -45,10 +45,10 @@
         2500
       ],
       "base": {
-        "250": null,
-        "500": null,
-        "1000": null,
-        "2500": null
+        "250": 22,
+        "500": 26,
+        "1000": 45,
+        "2500": 95
       },
       "options": [
         {
@@ -69,10 +69,10 @@
               "id": "2",
               "label": "Front and back",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null,
-                "2500": null
+                "250": 9,
+                "500": 10,
+                "1000": 18,
+                "2500": 38
               }
             }
           ]
@@ -104,7 +104,7 @@
           ]
         }
       ],
-      "turnaround": null
+      "turnaround": 3
     },
     "premium-cards": {
       "pid": 215,
@@ -117,10 +117,10 @@
         2500
       ],
       "base": {
-        "250": null,
-        "500": null,
-        "1000": null,
-        "2500": null
+        "250": 35,
+        "500": 45,
+        "1000": 75,
+        "2500": 160
       },
       "options": [
         {
@@ -141,10 +141,10 @@
               "id": "2",
               "label": "Front and back",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null,
-                "2500": null
+                "250": 12,
+                "500": 15,
+                "1000": 25,
+                "2500": 50
               }
             }
           ]
@@ -167,20 +167,20 @@
               "id": "spot-uv",
               "label": "Spot UV",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null,
-                "2500": null
+                "250": 20,
+                "500": 28,
+                "1000": 45,
+                "2500": 95
               }
             },
             {
               "id": "linen",
               "label": "Linen texture",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null,
-                "2500": null
+                "250": 6,
+                "500": 9,
+                "1000": 15,
+                "2500": 30
               }
             }
           ]
@@ -203,16 +203,16 @@
               "id": "rounded",
               "label": "Rounded",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null,
-                "2500": null
+                "250": 6,
+                "500": 8,
+                "1000": 12,
+                "2500": 25
               }
             }
           ]
         }
       ],
-      "turnaround": null
+      "turnaround": 4
     },
     "deluxe-cards": {
       "pid": 221,
@@ -224,9 +224,9 @@
         1000
       ],
       "base": {
-        "250": null,
-        "500": null,
-        "1000": null
+        "250": 60,
+        "500": 85,
+        "1000": 140
       },
       "options": [
         {
@@ -246,9 +246,9 @@
               "id": "2",
               "label": "Front and back",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null
+                "250": 20,
+                "500": 25,
+                "1000": 40
               }
             }
           ]
@@ -270,18 +270,18 @@
               "id": "gold",
               "label": "Gold foil",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null
+                "250": 40,
+                "500": 55,
+                "1000": 90
               }
             },
             {
               "id": "silver",
               "label": "Silver foil",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null
+                "250": 40,
+                "500": 55,
+                "1000": 90
               }
             }
           ]
@@ -303,15 +303,262 @@
               "id": "extra",
               "label": "Extra thick (48 pt)",
               "add": {
-                "250": null,
-                "500": null,
-                "1000": null
+                "250": 25,
+                "500": 35,
+                "1000": 60
               }
             }
           ]
         }
       ],
-      "turnaround": null
+      "turnaround": 6
+    },
+    "flyers": {
+      "pid": 246,
+      "name": "Flyers",
+      "size": null,
+      "turnaround": 3,
+      "quantities": [
+        100,
+        250,
+        500,
+        1000,
+        2500
+      ],
+      "base": {
+        "100": 20,
+        "250": 41,
+        "500": 61,
+        "1000": 84,
+        "2500": 144
+      },
+      "options": [
+        {
+          "id": "size",
+          "label": "Size",
+          "choices": [
+            {
+              "id": "4x6",
+              "label": "4 × 6 in",
+              "add": {
+                "100": 0,
+                "250": 0,
+                "500": 0,
+                "1000": 0,
+                "2500": 0
+              }
+            },
+            {
+              "id": "5.5x8.5",
+              "label": "5.5 × 8.5 in",
+              "add": {
+                "100": 4,
+                "250": 8,
+                "500": 12,
+                "1000": 16,
+                "2500": 27
+              }
+            },
+            {
+              "id": "8.5x11",
+              "label": "8.5 × 11 in",
+              "add": {
+                "100": 28,
+                "250": 56,
+                "500": 85,
+                "1000": 116,
+                "2500": 198
+              }
+            }
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Printed sides",
+          "choices": [
+            {
+              "id": "1",
+              "label": "Front only",
+              "add": {
+                "100": 0,
+                "250": 0,
+                "500": 0,
+                "1000": 0,
+                "2500": 0
+              }
+            },
+            {
+              "id": "2",
+              "label": "Front and back",
+              "add": {
+                "100": 7,
+                "250": 15,
+                "500": 22,
+                "1000": 30,
+                "2500": 51
+              }
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "label": "Paper",
+          "choices": [
+            {
+              "id": "gloss",
+              "label": "Gloss",
+              "add": {
+                "100": 0,
+                "250": 0,
+                "500": 0,
+                "1000": 0,
+                "2500": 0
+              }
+            },
+            {
+              "id": "matte",
+              "label": "Matte",
+              "add": {
+                "100": 0,
+                "250": 0,
+                "500": 0,
+                "1000": 0,
+                "2500": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "catalogs": {
+      "pid": 250,
+      "name": "Catalogs and Booklets",
+      "size": null,
+      "turnaround": 7,
+      "quantities": [
+        50,
+        100,
+        250,
+        500
+      ],
+      "multipage": true,
+      "base": {
+        "50": 194,
+        "100": 251,
+        "250": 372,
+        "500": 560
+      },
+      "options": [
+        {
+          "id": "size",
+          "label": "Size",
+          "choices": [
+            {
+              "id": "5.5x8.5",
+              "label": "5.5 × 8.5 in",
+              "add": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "500": 0
+              }
+            },
+            {
+              "id": "8.5x11",
+              "label": "8.5 × 11 in",
+              "add": {
+                "50": 79,
+                "100": 110,
+                "250": 189,
+                "500": 290
+              }
+            }
+          ]
+        },
+        {
+          "id": "pages",
+          "label": "Pages (including cover)",
+          "choices": [
+            {
+              "id": "8",
+              "label": "8",
+              "add": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "500": 0
+              }
+            },
+            {
+              "id": "12",
+              "label": "12",
+              "add": {
+                "50": 81,
+                "100": 105,
+                "250": 156,
+                "500": 235
+              }
+            },
+            {
+              "id": "16",
+              "label": "16",
+              "add": {
+                "50": 163,
+                "100": 211,
+                "250": 312,
+                "500": 470
+              }
+            },
+            {
+              "id": "20",
+              "label": "20",
+              "add": {
+                "50": 252,
+                "100": 326,
+                "250": 484,
+                "500": 728
+              }
+            },
+            {
+              "id": "24",
+              "label": "24",
+              "add": {
+                "50": 345,
+                "100": 447,
+                "250": 662,
+                "500": 997
+              }
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "label": "Cover",
+          "choices": [
+            {
+              "id": "self",
+              "label": "Same paper as inside (80 lb gloss)",
+              "add": {
+                "50": 0,
+                "100": 0,
+                "250": 0,
+                "500": 0
+              }
+            },
+            {
+              "id": "thick",
+              "label": "Thicker cover (100 lb)",
+              "add": {
+                "50": 19,
+                "100": 25,
+                "250": 37,
+                "500": 56
+              }
+            }
+          ]
+        }
+      ]
     }
-  }
+  },
+  "checkout": false
 }

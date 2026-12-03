@@ -167,6 +167,7 @@
     var st = { qty: p.quantities[0], sel: {}, delivery: SHOP.delivery[0].id, artwork: SHOP.artwork[0].id };
     p.options.forEach(function (o) { st.sel[o.id] = o.choices[0].id; });
     var hasSides = p.options.some(function (o) { return o.id === 'sides'; });
+    var tabFront = p.multipage ? 'Cover' : 'Front';
 
     el.innerHTML =
       '<form class="sh-form" novalidate>' +
@@ -191,6 +192,7 @@
       '<div class="sh-sum" aria-live="polite"></div>' +
       '<label class="pf-ok sh-terms"><input type="checkbox" name="terms"><span>I agree to the <a href="#terms" target="_blank">Terms of Service</a> and <a href="#refund-policy" target="_blank">Refund Policy</a>.</span></label>' +
       '<button class="btn btn-orange sh-pay" type="submit"></button>' +
+      '<div class="sh-alt rq-done" hidden><p><strong>Almost done.</strong> Online payment opens soon. Send this order with one tap and we call you to confirm it and take payment. Please attach your design file in the chat or email.</p><div class="rq-send"><a class="btn btn-orange wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-line mail">Send by email</a></div></div>' +
       '<p class="sh-msg" role="alert"></p>' +
       '<p class="sh-safe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure payment by Stripe. We never see your card number. <a href="#refund-policy">Refund policy</a></p>' +
       '</form>';
@@ -225,7 +227,7 @@
       if (!file) { drawProof(); return; }
       art.busy++; pf.hidden = false; pf.classList.add('loading');
       readDesign(file).then(function (d) {
-        art[side] = d.pages[0];
+        art[side] = d.pages[0]; if (side === 'front') art.pageCount = d.count;
         if (side === 'front' && d.pages[1] && (!inB || !inB.files[0])) { art.back = d.pages[1]; art.backFromPdf = true; }
       }).catch(function () {
         msg.textContent = 'We couldn\'t open ' + file.name + '. Please upload a PDF, PNG or JPG.';
@@ -253,6 +255,11 @@
         if (!art[s]) { checks.push({ ok: false, t: 'Back: no design yet. Upload the back, or choose Front only.' }); return; }
         checks = checks.concat(analyse(art[s], trim, sides.length > 1 ? (s === 'front' ? 'Front' : 'Back') : '').checks);
       });
+      if (p.multipage && st.sel.pages && art.pageCount) {
+        var want = +st.sel.pages;
+        if (art.pageCount === want) checks.push({ ok: true, t: 'Your PDF has ' + want + ' pages, matching your order.' });
+        else checks.push({ ok: false, t: 'Your file has ' + art.pageCount + ' page' + (art.pageCount > 1 ? 's' : '') + ' but you chose ' + want + ' pages. Upload one PDF with all pages in order, cover first.' });
+      }
       pfChecks.innerHTML = checks.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'warn') + '">' + (c.ok ? OK_I : WARN_I) + '<span>' + esc(c.t) + '</span></li>'; }).join('');
       art.warnings = checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.t; });
 
@@ -318,7 +325,7 @@
       lines += '<div class="sh-line sh-total"><span>Total (CAD)</span><b>' + money(r.total) + '</b></div>';
       lines += '<div class="sh-line sh-ready"><span>Ready ' + readyText() + '</span></div>';
       sum.innerHTML = lines;
-      pay.innerHTML = 'Pay ' + money(r.total) + ' securely ' + ARROW;
+      pay.innerHTML = (SHOP.checkout ? 'Pay ' + money(r.total) + ' securely ' : 'Place order, ' + money(r.total) + ' ') + ARROW;
       return r;
     }
 
@@ -334,6 +341,25 @@
     });
     update(); drawProof();
 
+    function sendByMessage(r, name, email, f, fb) {
+      var L = ['New order: ' + p.name, '', 'Quantity: ' + st.qty];
+      p.options.forEach(function (o) { L.push(o.label + ': ' + choiceLabel(o.id)); });
+      L.push('Design: ' + SHOP.artwork.filter(function (a) { return a.id === st.artwork; })[0].label);
+      if (st.artwork === 'upload') {
+        L.push('Files (attached in this chat): ' + [f && f.name, fb && fb.name].filter(Boolean).join(', '));
+        L.push('Proof approved on the website: ' + new Date().toLocaleString('en-CA'));
+        if (art.warnings.length) L.push('Proof warnings I saw: ' + art.warnings.join(' / '));
+      }
+      L.push('Delivery: ' + SHOP.delivery.filter(function (d) { return d.id === st.delivery; })[0].label);
+      L.push('Total: ' + money(r.total) + ' CAD incl. HST', 'Ready: ' + readyText(), '', 'Name: ' + name, 'Email: ' + email);
+      if (form.elements.phone.value.trim()) L.push('Phone: ' + form.elements.phone.value.trim());
+      if (form.elements.notes.value.trim()) L.push('Notes: ' + form.elements.notes.value.trim());
+      L.push('I agree to the Terms of Service and Refund Policy.');
+      var text = L.join('\n'), alt = el.querySelector('.sh-alt');
+      alt.querySelector('.wa').href = 'https://wa.me/14378608758?text=' + encodeURIComponent(text);
+      alt.querySelector('.mail').href = 'mailto:info@nexprint.ca?subject=' + encodeURIComponent('Order: ' + p.name) + '&body=' + encodeURIComponent(text);
+      alt.hidden = false; alt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault(); msg.textContent = '';
       var r = update();
@@ -359,6 +385,7 @@
       }
 
       if (!form.elements.terms.checked) { msg.textContent = 'Please tick the box to agree to the Terms of Service and Refund Policy.'; return; }
+      if (!SHOP.checkout) { sendByMessage(r, name, email, f, fb); return; }
       var fd = new FormData();
       fd.append('product', key); fd.append('qty', st.qty); fd.append('options', JSON.stringify(st.sel));
       fd.append('delivery', st.delivery); fd.append('artwork', st.artwork);
