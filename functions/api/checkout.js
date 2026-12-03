@@ -4,7 +4,7 @@ import { calc } from '../_lib/pricing.js';
 import { sign } from '../_lib/sign.js';
 
 const MAX_BYTES = 50 * 1024 * 1024;
-const OK_TYPES = /\.(pdf|png|jpe?g|ai|eps|svg)$/i;
+const OK_TYPES = /\.(pdf|png|jpe?g|svg)$/i;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const clip = (s, n) => String(s || '').slice(0, n);
 
@@ -26,18 +26,26 @@ export async function onRequestPost({ request, env }) {
   const origin = env.SITE_URL || new URL(request.url).origin;
   const orderId = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + crypto.randomUUID().slice(0, 8);
 
-  // artwork upload
-  let fileLink = '';
-  if (artworkId === 'upload') {
-    const file = f.get('file');
-    if (!file || typeof file === 'string' || !file.size) return json({ error: 'Please choose your design file.' }, 400);
-    if (file.size > MAX_BYTES) return json({ error: 'The design file is larger than 50 MB.' }, 413);
-    if (!OK_TYPES.test(file.name)) return json({ error: 'Please upload a PDF, PNG, JPG, AI, EPS or SVG file.' }, 415);
-    if (!env.ARTWORK) return json({ error: 'File storage is not set up yet.' }, 503);
+  // artwork upload (front, and back when it is a separate file)
+  let fileLink = '', backLink = '', proof = null;
+  const store = async (file, label) => {
+    if (file.size > MAX_BYTES) throw new Error(`The ${label} file is larger than 50 MB.`);
+    if (!OK_TYPES.test(file.name)) throw new Error('Please upload a PDF, PNG, JPG or SVG file.');
     const safe = file.name.replace(/[^\w.\-]+/g, '_').slice(-80);
-    const objectKey = `orders/${orderId}/${safe}`;
+    const objectKey = `orders/${orderId}/${label}-${safe}`;
     await env.ARTWORK.put(objectKey, file.stream(), { httpMetadata: { contentType: file.type || 'application/octet-stream' } });
-    fileLink = `${origin}/api/artwork?key=${encodeURIComponent(objectKey)}&sig=${await sign(env.FILE_LINK_SECRET || env.STRIPE_SECRET_KEY, objectKey)}`;
+    return `${origin}/api/artwork?key=${encodeURIComponent(objectKey)}&sig=${await sign(env.FILE_LINK_SECRET || env.STRIPE_SECRET_KEY, objectKey)}`;
+  };
+  if (artworkId === 'upload') {
+    const file = f.get('file'), back = f.get('file_back');
+    if (!file || typeof file === 'string' || !file.size) return json({ error: 'Please choose your design file.' }, 400);
+    try { proof = JSON.parse(f.get('proof') || 'null'); } catch { proof = null; }
+    if (!proof || proof.approved !== true) return json({ error: 'Please check your proof and approve it before paying.' }, 400);
+    if (!env.ARTWORK) return json({ error: 'File storage is not set up yet.' }, 503);
+    try {
+      fileLink = await store(file, 'front');
+      if (back && typeof back !== 'string' && back.size) backLink = await store(back, 'back');
+    } catch (err) { return json({ error: err.message }, 400); }
   }
 
   // Stripe Checkout session (form-encoded API)
@@ -69,6 +77,9 @@ export async function onRequestPost({ request, env }) {
     delivery: r.delivery.label, artwork: r.artwork.label, customer_name: name,
     phone: clip(f.get('phone'), 40), notes: clip(f.get('notes'), 480),
     artwork_file: fileLink.slice(0, 500),
+    artwork_back: backLink.slice(0, 500),
+    proof_approved: proof ? `yes, ${clip(proof.at, 30)}${proof.back && proof.back !== 'none' ? `, back: ${clip(proof.back, 20)}` : ''}` : '',
+    proof_warnings: proof && Array.isArray(proof.warnings) && proof.warnings.length ? proof.warnings.map(w => clip(w, 160)).join(' / ').slice(0, 490) : '',
   };
   for (const [k, v] of Object.entries(meta)) {
     if (!v) continue;
