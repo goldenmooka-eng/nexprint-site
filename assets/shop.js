@@ -18,7 +18,7 @@
 
   /* same rules as functions/_lib/pricing.js */
   function calc(key, qty, sel, deliveryId, artworkId) {
-    var p = SHOP.products[key]; if (!p) return null;
+    var p = SHOP.products[key]; if (!p || !p.turnaround) return null;
     var q = String(qty), base = p.base[q];
     if (base == null) return null;
     var item = base;
@@ -157,7 +157,7 @@
     var key = el.dataset.shop, p = SHOP.products[key]; if (!p) return;
     var testMode = /[?&]shoptest\b/.test(location.search);
     // no online prices yet: keep only the quote form so the page has one clear form
-    if (!testMode && p.quantities.every(function (q) { return p.base[String(q)] == null; })) {
+    if (!testMode && (!p.turnaround || p.quantities.every(function (q) { return p.base[String(q)] == null; }))) {
       var qf = el.parentNode.querySelector('.order-form h3');
       if (qf) qf.textContent = 'Place your order for ' + p.name;
       el.remove();
@@ -189,6 +189,7 @@
       '<div class="field"><label for="' + uid + '-p">Phone</label><input id="' + uid + '-p" name="phone" type="tel" autocomplete="tel"></div>' +
       '<div class="field"><label for="' + uid + '-x">Notes for our team (optional)</label><textarea id="' + uid + '-x" name="notes" maxlength="450"></textarea></div></fieldset>' +
       '<div class="sh-sum" aria-live="polite"></div>' +
+      '<label class="pf-ok sh-terms"><input type="checkbox" name="terms"><span>I agree to the <a href="#terms" target="_blank">Terms of Service</a> and <a href="#refund-policy" target="_blank">Refund Policy</a>.</span></label>' +
       '<button class="btn btn-orange sh-pay" type="submit"></button>' +
       '<p class="sh-msg" role="alert"></p>' +
       '<p class="sh-safe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure payment by Stripe. We never see your card number. <a href="#refund-policy">Refund policy</a></p>' +
@@ -205,6 +206,11 @@
     // design state: pages read from files
     var art = { front: null, back: null, backFromPdf: false, side: 'front', mode: 'final', warnings: [], busy: 0 };
 
+    function readyText() {
+      var n = p.turnaround, dt = new Date(), added = 0;
+      while (added < n) { dt.setDate(dt.getDate() + 1); if (dt.getDay() % 6) added++; }
+      return 'in ' + n + ' business day' + (n > 1 ? 's' : '') + ' after you approve, around ' + dt.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + (st.delivery === 'ship' ? ', plus shipping time' : ' for pickup');
+    }
     function twoSided() { return hasSides && st.sel.sides === '2'; }
     function choiceLabel(id) { var o = p.options.filter(function (x) { return x.id === id; })[0]; if (!o) return ''; var c = o.choices.filter(function (x) { return x.id === st.sel[id]; })[0]; return c ? c.label : ''; }
 
@@ -309,7 +315,8 @@
       if (r.artwork) lines += '<div class="sh-line"><span>Design service</span><b>' + money(r.artwork) + '</b></div>';
       lines += '<div class="sh-line"><span>' + esc(SHOP.delivery.filter(function (d) { return d.id === st.delivery; })[0].label) + '</span><b>' + (r.delivery ? money(r.delivery) : 'Free') + '</b></div>';
       lines += '<div class="sh-line"><span>' + esc(SHOP.tax.label) + '</span><b>' + money(r.tax) + '</b></div>';
-      lines += '<div class="sh-line sh-total"><span>Total</span><b>' + money(r.total) + '</b></div>';
+      lines += '<div class="sh-line sh-total"><span>Total (CAD)</span><b>' + money(r.total) + '</b></div>';
+      lines += '<div class="sh-line sh-ready"><span>Ready ' + readyText() + '</span></div>';
       sum.innerHTML = lines;
       pay.innerHTML = 'Pay ' + money(r.total) + ' securely ' + ARROW;
       return r;
@@ -317,7 +324,7 @@
 
     form.addEventListener('change', function (e) {
       var t = e.target;
-      if (t === okBox) { msg.textContent = ''; return; }
+      if (t === okBox || t.name === 'terms') { msg.textContent = ''; return; }
       if (t.name === 'name' || t.name === 'email' || t.name === 'phone' || t.name === 'notes') { update(); return; }
       // anything that changes the printed result needs a fresh approval
       okBox.checked = false;
@@ -351,12 +358,13 @@
         if (f.size > MAX_MB * 1048576 || (fb && fb.size > MAX_MB * 1048576)) { msg.textContent = 'A file is larger than ' + MAX_MB + ' MB. Email it to info@nexprint.ca after you order.'; return; }
       }
 
+      if (!form.elements.terms.checked) { msg.textContent = 'Please tick the box to agree to the Terms of Service and Refund Policy.'; return; }
       var fd = new FormData();
       fd.append('product', key); fd.append('qty', st.qty); fd.append('options', JSON.stringify(st.sel));
       fd.append('delivery', st.delivery); fd.append('artwork', st.artwork);
       fd.append('name', name); fd.append('email', email);
       fd.append('phone', form.elements.phone.value.trim()); fd.append('notes', form.elements.notes.value.trim());
-      fd.append('expected_total', r.total);
+      fd.append('expected_total', r.total); fd.append('terms', 'agreed');
       if (st.artwork === 'upload') {
         fd.append('file', f);
         if (twoSided() && fb) fd.append('file_back', fb);

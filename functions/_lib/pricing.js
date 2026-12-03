@@ -4,7 +4,7 @@ export { SHOP };
 
 export function calc(key, qty, sel, deliveryId, artworkId) {
   const p = SHOP.products[key];
-  if (!p) return null;
+  if (!p || !p.turnaround) return null;
   const q = String(qty);
   if (!p.quantities.map(String).includes(q)) return null;
   let item = p.base[q];

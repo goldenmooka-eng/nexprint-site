@@ -20,6 +20,7 @@ export async function onRequestPost({ request, env }) {
   if (!r) return json({ error: 'This option has no online price yet. Please request a quote.' }, 400);
   if (String(r.total) !== String(f.get('expected_total'))) return json({ error: 'Prices were just updated. Please refresh the page and try again.' }, 409);
 
+  if (f.get('terms') !== 'agreed') return json({ error: 'Please agree to the Terms of Service and Refund Policy.' }, 400);
   const name = clip(f.get('name'), 120).trim(), email = clip(f.get('email'), 200).trim();
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Please add your name and a valid email.' }, 400);
 
@@ -86,6 +87,21 @@ export async function onRequestPost({ request, env }) {
     add(`metadata[${k}]`, v);
     add(`payment_intent_data[metadata][${k}]`, v);
   }
+  // ready date (business days) shown to the customer and written on the invoice copy
+  const ready = new Date(); let n = 0;
+  while (n < r.product.turnaround) { ready.setUTCDate(ready.getUTCDate() + 1); const wd = ready.getUTCDay(); if (wd && wd !== 6) n++; }
+  const readyText = `Ready about ${ready.toISOString().slice(0, 10)} (${r.product.turnaround} business days after payment and approved artwork)${deliveryId === 'ship' ? ', then shipped' : ', for pickup at Unit PH5C, 330 Hwy 7 E, Richmond Hill'}`;
+  add('metadata[ready_by]', ready.toISOString().slice(0, 10));
+  // written copy of the agreement (Ontario CPA s. 39): Stripe emails the invoice with these details
+  add('invoice_creation[enabled]', 'true');
+  add('invoice_creation[invoice_data][description]', `Order ${orderId}. ${readyText}.`.slice(0, 1500));
+  add('invoice_creation[invoice_data][footer]', `Nex Print Inc., Unit PH5C, 330 Hwy 7 E, Richmond Hill, ON L4B 3P8. (905) 889-9797, info@nexprint.ca. Prices in CAD. You approved your proof before paying: we print your file as approved. Refunds or reprints are given for our printing errors as set out in our Refund Policy: ${origin}/#refund-policy . Terms of Service: ${origin}/#terms . Privacy: ${origin}/#privacy . Your rights under Ontario's Consumer Protection Act, 2002 are not affected.`.slice(0, 5000));
+  add('invoice_creation[invoice_data][custom_fields][0][name]', 'Order');
+  add('invoice_creation[invoice_data][custom_fields][0][value]', orderId);
+  add('invoice_creation[invoice_data][custom_fields][1][name]', 'Ready by');
+  add('invoice_creation[invoice_data][custom_fields][1][value]', ready.toISOString().slice(0, 10));
+  add('invoice_creation[invoice_data][metadata][order_id]', orderId);
+  add('custom_text[submit][message]', `By paying you agree to our Terms of Service and Refund Policy. ${readyText}.`.slice(0, 1200));
   add('payment_intent_data[description]', `${orderId} · ${qty} ${r.product.name}`);
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {

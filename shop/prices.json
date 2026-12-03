@@ -1,5 +1,5 @@
 {
-  "_readme": "Nex Print online shop prices. All amounts are CAD before tax. null = price not set yet (checkout stays off for that combination). 'add' values are added to the base price for the chosen quantity.",
+  "_readme": "Nex Print online shop prices. All amounts are CAD before tax. null = price not set yet (checkout stays off for that combination). 'add' values are added to the base price for the chosen quantity. 'turnaround' = business days from payment and approved proof until the order is ready; online checkout stays off until it is set (Ontario law needs a delivery date).",
   "currency": "cad",
   "tax": {
     "label": "HST (13%)",
@@ -103,7 +103,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turnaround": null
     },
     "premium-cards": {
       "pid": 215,
@@ -210,7 +211,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turnaround": null
     },
     "deluxe-cards": {
       "pid": 221,
@@ -308,7 +310,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turnaround": null
     }
   }
 }
