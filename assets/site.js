@@ -387,34 +387,56 @@
   });
 })();
 
-/* ===== v10: services index ===== */
+/* ===== v12: services deck (3D cards, like the hero) ===== */
 (function () {
   var sec = document.getElementById('svc'); if (!sec) return;
-  var rows = sec.querySelectorAll('.svc-row'), figs = sec.querySelectorAll('.svc-fig'), bar = sec.querySelector('.svc-bar i');
-  if (bar) bar.style.width = (100 / rows.length) + '%';
-  var cur = 0, timer = null;
-  function go(i) {
-    if (i === cur) return; cur = i;
-    rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
-    figs.forEach(function (f, k) { f.classList.toggle('on', k === i); });
-    if (bar) bar.style.transform = 'translateX(' + (i * 100) + '%)';
+  var stage = sec.querySelector('.sv-stage'), cards = [].slice.call(sec.querySelectorAll('.sv-card'));
+  var dots = [].slice.call(sec.querySelectorAll('.sv-dot')), num = sec.querySelector('.sv-count b');
+  var N = cards.length, cur = 0, timer = null;
+  function layout() {
+    var w = stage.clientWidth, step = Math.min(400, Math.max(190, w * 0.28));
+    cards.forEach(function (c, i) {
+      var d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      var a = Math.abs(d);
+      c.style.transform = 'translate(-50%,-50%) translateX(' + (d * step) + 'px) translateZ(' + (-a * 260) + 'px) rotateY(' + (-d * 9) + 'deg)';
+      c.style.opacity = a > 2 ? 0 : 1;
+      c.style.filter = a === 0 ? '' : 'brightness(' + (a === 1 ? .5 : .28) + ') saturate(.8)';
+      c.style.zIndex = 10 - a;
+      c.style.pointerEvents = a > 2 ? 'none' : '';
+      c.classList.toggle('on', d === 0);
+      c.setAttribute('tabindex', d === 0 ? '0' : '-1');
+      c.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
+    });
+    dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); });
+    if (num) num.textContent = (cur < 9 ? '0' : '') + (cur + 1);
   }
-  rows.forEach(function (r, k) {
-    r.addEventListener('mouseenter', function () { clearInterval(timer); go(k); });
-    r.addEventListener('focus', function () { clearInterval(timer); go(k); });
+  function go(i) { cur = (i + N) % N; layout(); }
+  cards.forEach(function (c, i) { c.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); stop(); go(i); } }); });
+  dots.forEach(function (b, i) { b.addEventListener('click', function () { stop(); go(i); }); });
+  sec.querySelector('.sv-prev').addEventListener('click', function () { stop(); go(cur - 1); });
+  sec.querySelector('.sv-next').addEventListener('click', function () { stop(); go(cur + 1); });
+  stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { stop(); go(cur - 1); } if (e.key === 'ArrowRight') { stop(); go(cur + 1); } });
+  // swipe
+  var sx = null;
+  stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  stage.addEventListener('pointerup', function (e) { if (sx == null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { stop(); go(cur + (dx < 0 ? 1 : -1)); } });
+  // tilt the front card toward the pointer
+  stage.addEventListener('pointermove', function (e) {
+    var c = cards[cur], r = c.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); return; }
+    c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg');
+    c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
   });
-  // gentle auto-advance until the visitor points at the list
-  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  function stop() { clearInterval(timer); timer = null; }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine && !reduce && 'IntersectionObserver' in window) {
+  if (!reduce && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        clearInterval(timer);
-        if (en.isIntersecting) timer = setInterval(function () { go((cur + 1) % rows.length); }, 3200);
-      });
-    }, { threshold: .35 }).observe(sec);
-    sec.querySelector('.svc-list').addEventListener('mouseenter', function () { clearInterval(timer); timer = null; });
+      es.forEach(function (en) { stop(); if (en.isIntersecting) timer = setInterval(function () { go(cur + 1); }, 4000); });
+    }, { threshold: .4 }).observe(stage);
+    stage.addEventListener('mouseenter', stop);
   }
+  window.addEventListener('resize', layout);
+  layout();
 })();
 
 /* ===== v11: events for Google Tag Manager / Google Ads conversions ===== */
