@@ -416,3 +416,19 @@
     sec.querySelector('.svc-list').addEventListener('mouseenter', function () { clearInterval(timer); timer = null; });
   }
 })();
+
+/* ===== v11: events for Google Tag Manager / Google Ads conversions ===== */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  function push(ev, extra) { var o = { event: ev, page_path: location.pathname + location.hash }; for (var k in extra || {}) o[k] = extra[k]; window.dataLayer.push(o); }
+  // page views inside the one-page site (#product-41, #contact ...)
+  window.addEventListener('hashchange', function () { push('virtual_page_view', { page_title: document.title }); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href');
+    var form = a.closest('form'), what = form ? (form.dataset.product || (form.closest('[data-shop]') || {}).dataset && form.closest('[data-shop]').dataset.shop || '') : '';
+    if (/^https:\/\/wa\.me\//.test(h)) push(a.closest('.sh-alt') ? 'order_submit' : a.closest('.rq-done') ? 'quote_request' : 'whatsapp_click', { method: 'whatsapp', item: what });
+    else if (/^mailto:/.test(h)) push(a.closest('.sh-alt') ? 'order_submit' : a.closest('.rq-done') ? 'quote_request' : 'email_click', { method: 'email', item: what });
+    else if (/^tel:/.test(h)) push('phone_click');
+  }, true);
+})();

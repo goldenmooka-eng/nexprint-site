@@ -398,6 +398,7 @@
         fd.append('proof', JSON.stringify({ approved: true, at: new Date().toISOString(), back: twoSided() ? (fb ? 'file' : 'pdf page 2') : 'none', warnings: art.warnings }));
       }
       pay.disabled = true; pay.innerHTML = 'Preparing secure checkout…';
+      (window.dataLayer = window.dataLayer || []).push({ event: 'begin_checkout', item: key, value: r.total / 100, currency: 'CAD' });
       fetch('/api/checkout', { method: 'POST', body: fd })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.url) throw new Error(j.error || 'Checkout is not available right now.'); return j; }); })
         .then(function (j) { window.location.href = j.url; })
