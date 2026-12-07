@@ -89,3 +89,15 @@
     else if (/^tel:/.test(h)) push('phone_click');
   }, true);
 })();
+
+/* portfolio videos: play only while on screen, respect reduced motion */
+(function () {
+  var vids = document.querySelectorAll('.wk video'); if (!vids.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.play().catch(function () {}); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { var v = en.target; if (en.isIntersecting) v.play().catch(function () {}); else v.pause(); });
+  }, { threshold: .25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
