@@ -338,7 +338,7 @@
     var have = form.querySelector('.rq-have'), need = form.querySelector('.rq-need'), other = form.querySelector('.rq-other');
     function sync() {
       var d = (form.querySelector('[name="design"]:checked') || {}).value;
-      have.hidden = d !== 'have'; need.hidden = d !== 'need';
+      if (have) have.hidden = d !== 'have'; if (need) need.hidden = d !== 'need';
       var sz = form.querySelector('[name="size"]:checked');
       if (other) other.hidden = !(sz && sz.value === 'Other size');
     }
@@ -358,6 +358,22 @@
       if (!name) { note.textContent = 'Please add your name.'; f.name.focus(); return; }
       if ((phone.match(/\d/g) || []).length < 7) { note.textContent = 'Please add a phone number so our specialist can call you.'; f.phone.focus(); return; }
       note.textContent = '';
+      if (form.classList.contains('rq-generic')) {
+        var G = ['New request: ' + form.dataset.product, ''];
+        form.querySelectorAll('[data-q]').forEach(function (q) {
+          var v = [].map.call(q.querySelectorAll('input:checked'), function (i) { return i.value; });
+          if (!v.length) { var t = q.querySelector('input:not([type=radio]):not([type=checkbox]), textarea, select'); if (t && t.value.trim()) v = [t.value.trim()]; }
+          if (v.length) G.push(q.dataset.q + ': ' + v.join(', '));
+        });
+        G.push('', 'Name: ' + name, 'Phone: ' + phone);
+        if (f.email.value.trim()) G.push('Email: ' + f.email.value.trim());
+        G.push('Best time to call: ' + f.call_time.value);
+        var gt = G.join('\n');
+        done.querySelector('.wa').href = 'https://wa.me/14378608758?text=' + encodeURIComponent(gt);
+        done.querySelector('.mail').href = 'mailto:info@nexprint.ca?subject=' + encodeURIComponent('Quote request: ' + form.dataset.product) + '&body=' + encodeURIComponent(gt);
+        done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       var val = function (n) { var el = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('[name="' + n + '"]:not([type=radio])'); return el && !el.closest('[hidden]') ? el.value.trim() : ''; };
       var lines = ['New request: ' + form.dataset.product, ''];
       ['qty', 'size', 'size_other', 'width', 'height', 'placement', 'material', 'lighting', 'install', 'pages', 'binding', 'sides', 'paper', 'details', 'deadline'].forEach(function (k) {
