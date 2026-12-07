@@ -1,0 +1,27 @@
+/* Nex Print standalone web design page (/web-design/) */
+.wdp-head{position:sticky;top:0;z-index:50;background:rgba(7,13,46,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.wdp-head .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.wdp-logo img{display:block;height:44px;width:auto}
+.wdp-head nav{display:flex;gap:26px;margin-left:auto}
+.wdp-head nav a{color:#DCE2F4;text-decoration:none;font-size:14.5px;font-weight:500}
+.wdp-head nav a:hover{color:#fff}
+.wdp-head .btn{min-height:46px;padding:0 22px;width:auto}
+.wdp .page-hero{padding:90px 0 100px}
+.wdp .page-hero::before{display:none}
+.wdp .reveal{opacity:1;transform:none;filter:none}
+.wdp section[id]{scroll-margin-top:90px}
+.wd-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.wd-faq h2{margin:16px 0 16px}
+.wd-faq .big-p a{color:#fff;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.wd-faq-i{border-bottom:1px solid rgba(255,255,255,.12)}
+.wd-faq-i summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 4px;font-size:18px;font-weight:600;color:#fff}
+.wd-faq-i summary::-webkit-details-marker{display:none}
+.wd-faq-i summary span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:var(--orange);font-size:20px;transition:transform .3s,background .3s}
+.wd-faq-i[open] summary span{transform:rotate(45deg);background:rgba(238,147,36,.12)}
+.wd-faq-i p{margin:0 4px 22px;color:#DCE2F4;font-size:15.5px;line-height:1.65;max-width:62ch}
+.wd-form-wrap{margin:0 auto}
+.wdp-foot{border-top:1px solid rgba(255,255,255,.1);padding:44px 0 56px;color:#B9C3E3;font-size:14px}
+.wdp-foot img{display:block;height:40px;width:auto;margin-bottom:16px}
+.wdp-foot p{margin:6px 0;line-height:1.7}
+.wdp-foot a{color:#DCE2F4}
+@media (max-width:900px){.wdp-head nav{display:none}.wdp-head .btn{margin-left:auto}.wd-faq{grid-template-columns:1fr;gap:24px}.wdp .page-hero{padding:60px 0 70px}}

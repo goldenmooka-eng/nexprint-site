@@ -29,6 +29,7 @@
   /* ---------- routing ---------- */
   function viewFor(hash) {
     var h = (hash || '').replace('#', '') || 'home';
+    if (h === 'web-design') { location.replace('/web-design/'); }
     var el = document.getElementById('view-' + h);
     if (el) return el;
     if (h === 'about-section') return document.getElementById('view-home');
