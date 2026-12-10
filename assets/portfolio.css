@@ -59,3 +59,4 @@
 .pf-box .in{gap:14px}
 .pf-box::backdrop{background:rgba(4,8,28,.93)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .pf-box .pf-stage{background:none!important;padding:0!important;min-height:0;display:block;border-radius:0}
+#signs{padding-top:0}
