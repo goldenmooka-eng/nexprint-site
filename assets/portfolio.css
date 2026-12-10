@@ -42,3 +42,6 @@
 .pf-box .row.stack{grid-template-columns:1fr}
 .pf-box .row.stack img{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
 .pf-box{max-height:94vh;overflow:auto}
+.wdp #cards{padding-top:10px}
+.wdp .page-hero.pf-hero h1{margin-top:14px}
+@media (min-width:901px){.wdp .page-hero.pf-hero{padding:60px 0 20px!important}}
