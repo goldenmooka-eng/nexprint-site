@@ -45,3 +45,17 @@
 .wdp #cards{padding-top:10px}
 .wdp .page-hero.pf-hero h1{margin-top:14px}
 @media (min-width:901px){.wdp .page-hero.pf-hero{padding:60px 0 20px!important}}
+.pf-box{max-width:min(1500px,96vw);max-height:96vh;overflow:hidden}
+.pf-stage{position:relative;margin:0;width:100%}
+.pf-stage img{display:block;width:100%;max-width:none;max-height:82vh;object-fit:contain;border-radius:18px;filter:none;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);cursor:pointer;background:#0a1230}
+.pf-stage .nv{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(7,13,46,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.pf-stage .pv{left:14px}.pf-stage .nx{right:14px}
+.pf-stage .nv:hover{background:var(--orange);border-color:var(--orange)}
+.pf-cap{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:0 4px}
+.pf-dots{display:flex;gap:8px}
+.pf-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}
+.pf-dots button.on{background:var(--orange);width:26px;border-radius:6px}
+.pf-stage img{width:auto!important;max-width:100%!important;height:auto;max-height:82vh;margin:0 auto;background:none!important;box-shadow:none!important;filter:none!important;border-radius:16px}
+.pf-box .in{gap:14px}
+.pf-box::backdrop{background:rgba(4,8,28,.93)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pf-box .pf-stage{background:none!important;padding:0!important;min-height:0;display:block;border-radius:0}
