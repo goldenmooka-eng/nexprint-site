@@ -1339,3 +1339,16 @@ body::before{background:radial-gradient(1200px 800px at 0% 100%,rgba(19,35,95,.5
 .wd-band-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--orange);white-space:nowrap}
 @media (max-width:1000px){.wd-hero-grid,.wd-split{grid-template-columns:1fr}.wd-mock{height:360px;max-width:560px}.wd-kinds,.wd-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.wd-kinds,.wd-steps,.wd-feats{grid-template-columns:1fr}.wd-mock{display:none}.wd-band{grid-template-columns:1fr;gap:12px;padding:22px}}
+
+/* ---------- v13 header: keep menu on one line ---------- */
+.site-header .wrap{max-width:1560px;padding:0 32px}
+.nav{gap:18px}
+.nav-links{gap:2px;flex-wrap:nowrap}
+.nav-links a{white-space:nowrap;padding:0 12px}
+.nav-links a::after{left:12px;right:12px}
+.nav-phone,.nav-cta .btn{white-space:nowrap}
+.nav-cta{gap:14px;flex-shrink:0}
+.brand{flex-shrink:0}
+@media (max-width:1440px){ .nav-socials{display:none} }
+@media (max-width:1240px){ .brand img{width:124px} .nav-links a{padding:0 9px;font-size:14px} .nav-links a::after{left:9px;right:9px} }
+@media (max-width:1180px){ .site-header .nav-phone{display:none} }
